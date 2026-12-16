@@ -19,7 +19,8 @@ Pin the plugin by a full commit SHA, as above, so every machine runs the same pl
 - **Archives:** `aqtinstall` resolves the pinned version from `official_releases/qtcreator` (falling back to `archive/qtcreator` for older releases), prefers `qtcreator-signed.7z` on macOS, includes `qtcreatorcdbext.7z` and `wininterrupt.7z` on Windows when present, verifies every archive by SHA-256 against `download.qt.io`, and extracts directly into mise's version directory.
 - **Launcher and `PATH`:** the plugin writes a single launcher (`launcher/qtcreator` on macOS and Linux, `launcher/qtcreator.cmd` on Windows) and adds `launcher/` to `PATH`. Qt Creator's own `bin/` stays off `PATH` so its bundled tools do not shadow other tools managed by mise.
 - **Caching:** downloaded archives stay in the plugin's cache folder by Qt Creator version, so reinstalling reuses verified archives without re-downloading. `mise cache clear` empties the cache, and `mise prune` removes unused Qt Creator versions automatically.
-- **aqtinstall:** the plugin downloads the standalone `aqtinstall` release it was written for (`4.5.0`) into its cache folder on first use and checks it against the SHA-256 digest embedded for each platform.
+- **Repair:** whenever mise checks the install, the plugin looks for Qt Creator's program and the launcher, with no network; when one is missing, mise runs the install step again, which installs Qt Creator or writes the launcher anew.
+- **aqtinstall:** the plugin downloads the standalone `aqtinstall` release it was written for (`4.6.0`) into its cache folder on first use and checks it against the SHA-256 digest embedded for each platform, and removes older versions' programs from the cache once it is in place.
 
 ## Listing Versions
 
