@@ -37,6 +37,8 @@ function PLUGIN:PostInstall(ctx)
     local binary = require("creator").binary(file, root)
     -- Run again by MiseInstallSatisfied, it installs only what is missing.
     if not file.exists(binary) then
+        -- aqt skips an archive whose record's sample files survive, as they do when only the program is gone.
+        pcall(file.remove, file.join_path(root, ".aqtinstall"), { recursive = true })
         local arguments = { "install-qtcreator", aqt.host(), version, "--outputdir", root }
         if RUNTIME.cacheDirPath then
             table.insert(arguments, "--keep")

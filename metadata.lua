@@ -6,7 +6,7 @@
 -- aqtinstall, one tool version per Qt Creator release.
 PLUGIN = {
     name = "qt-creator",
-    version = "1.1.0",
+    version = "1.1.1",
     description = "Install prebuilt Qt Creator releases with aqtinstall",
     homepage = "https://github.com/omergoktas/mise-qt-creator",
     license = "MIT",
